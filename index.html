@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Leaf Café | Pre-order Demo</title>
+<style>
+:root{--green:#285b3d;--leaf:#6d9b64;--cream:#f6f8f1;--ink:#26352a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--green);color:white;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-size:27px;font-weight:bold;letter-spacing:1px}nav a{color:white;text-decoration:none;margin-left:20px}
+main{max-width:1080px;margin:40px auto;padding:0 20px}.hero{text-align:center;margin-bottom:28px}
+.kicker{color:var(--leaf);font-size:12px;letter-spacing:2px;font-weight:bold;text-transform:uppercase}
+h1{font-family:Georgia,serif;color:var(--green);font-size:40px;margin:10px 0}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.panel{background:white;padding:25px;border-radius:15px;box-shadow:0 8px 26px #285b3d12}
+h2{color:var(--green);margin-top:0}label{display:block;font-weight:bold;font-size:13px;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5dfd1;border-radius:7px;font:inherit;background:white}
+textarea{min-height:75px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menuitem{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf0e9}
+.menuitem small{display:block;color:#6c786d;margin-top:4px}.price{color:var(--green);font-weight:bold;white-space:nowrap}
+button{background:var(--green);color:white;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:17px}
+button:hover{background:#1e472f}.demo{background:#fff4e6;color:#8a5726;padding:10px;border-radius:7px;font-size:12px}
+.notice{display:none;background:#eaf5e9;color:#245b32;padding:13px;border-radius:8px;margin-top:14px}
+.small{font-size:12px;color:#778078;line-height:1.5}.entry{border-top:1px solid #e8eee5;padding:12px 0;font-size:13px}.status{color:#9a6b2f;font-weight:bold}
+footer{text-align:center;padding:25px;color:#718071;font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}nav{margin-top:12px}nav a{margin:0 12px 0 0}}
+</style></head><body>
+<header><div class="brand">GREEN LEAF CAFÉ</div><nav><a href="#order">Pre-order</a><a href="#staff">Staff Demo</a><a href="https://yanikaa127.github.io/Green-Leaf-Cafe/">Main Website</a></nav></header>
+<main><section class="hero"><div class="kicker">Your campus neighborhood café</div><h1>Fresh drinks. Better days.</h1><p>Choose your favorites and send a pickup request. Our team will contact you to confirm.</p></section>
+<div class="layout"><section class="panel" id="order"><h2>Pre-order Request</h2>
+<div class="demo">DEMO VERSION — this request is saved only in this browser. It is not sent to the café.</div>
+<div class="menuitem"><div><b>Iced Latte</b><small>Espresso, fresh milk, and ice</small></div><span class="price">฿85</span></div>
+<div class="menuitem"><div><b>Matcha Latte</b><small>Smooth matcha with creamy milk</small></div><span class="price">฿95</span></div>
+<div class="menuitem"><div><b>Butter Croissant</b><small>Flaky, buttery, freshly baked</small></div><span class="price">฿65</span></div>
+<form id="form">
+<label for="item">Select menu item *</label><select id="item" required><option value="">Choose an item</option><option value="Iced Latte">Iced Latte — ฿85</option><option value="Matcha Latte">Matcha Latte — ฿95</option><option value="Butter Croissant">Butter Croissant — ฿65</option></select>
+<div class="grid"><div><label for="qty">Quantity *</label><input id="qty" type="number" min="1" max="20" value="1" required></div><div><label for="date">Pickup date *</label><input id="date" type="date" required></div></div>
+<label for="time">Preferred pickup time *</label><select id="time" required><option value="">Choose time</option><option>08:00–10:00</option><option>10:00–12:00</option><option>12:00–14:00</option><option>14:00–16:00</option><option>16:00–18:00</option></select>
+<label for="name">Full name *</label><input id="name" maxlength="80" required placeholder="Your name">
+<div class="grid"><div><label for="email">Email *</label><input id="email" type="email" required placeholder="name@example.com"></div><div><label for="phone">Phone *</label><input id="phone" required maxlength="25" placeholder="Your phone number"></div></div>
+<label for="notes">Additional notes / group order details</label><textarea id="notes" maxlength="300" placeholder="Optional"></textarea>
+<button type="submit">Submit Request</button></form><div id="notice" class="notice" role="status"></div></section>
+<aside class="panel" id="staff"><h2>Staff Request Queue</h2><p class="small">Example of a staff view. A production version should use a secure shared database or a restricted Google Sheet.</p><div id="queue"><p class="small">No demo requests yet.</p></div><button id="clear" type="button" style="background:#788578">Clear Demo Data</button></aside></div></main>
+<footer>Green Leaf Café · Academic project concept · Daily, 8:00 AM–6:00 PM (website information)<br>Requests are pending until staff confirm availability and pickup time.</footer>
+<script>
+const form=document.getElementById('form'),queue=document.getElementById('queue'),notice=document.getElementById('notice');
+const $=id=>document.getElementById(id);
+const today=new Date();$('date').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+function data(){try{return JSON.parse(localStorage.getItem('greenLeafDemoOrders')||'[]')}catch(e){return []}}
+function render(){const rows=data();queue.innerHTML='';if(!rows.length){queue.innerHTML='<p class="small">No demo requests yet.</p>';return}
+rows.slice().reverse().forEach(o=>{const d=document.createElement('div');d.className='entry';const b=document.createElement('b');b.textContent=o.item+' × '+o.qty+' — '+o.name;const p=document.createElement('div');p.textContent=o.date+' | '+o.time+' | '+o.phone;const st=document.createElement('div');st.className='status';st.textContent='Status: Pending staff confirmation';d.append(b,p,st);queue.append(d)})}
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;
+const o={item:$('item').value,qty:$('qty').value,date:$('date').value,time:$('time').value,name:$('name').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),notes:$('notes').value.trim(),created:new Date().toISOString()};
+const rows=data();rows.push(o);localStorage.setItem('greenLeafDemoOrders',JSON.stringify(rows));notice.style.display='block';notice.textContent='Thank you, '+o.name+'. Your demo request has been recorded in this browser. The café must confirm availability.';form.reset();render()});
+$('clear').addEventListener('click',()=>{if(confirm('Clear demo requests from this browser?')){localStorage.removeItem('greenLeafDemoOrders');notice.style.display='none';render()}});render();
+</script></body></html>
